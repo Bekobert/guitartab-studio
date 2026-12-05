@@ -49,7 +49,7 @@ jobs:
           npm test
 
       - name: Build Windows installer (.exe)
-        run: npm run dist:win
+        run: npm run dist:win -- --publish never
 
       - name: Upload Windows installer artifacts
         uses: actions/upload-artifact@v4
@@ -102,7 +102,7 @@ jobs:
       - name: Build macOS installer (.dmg & .zip)
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: false
-        run: npm run dist:mac
+        run: npm run dist:mac -- --publish never
 
       - name: Upload macOS installer artifacts
         uses: actions/upload-artifact@v4
