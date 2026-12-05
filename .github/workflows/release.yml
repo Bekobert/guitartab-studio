@@ -36,7 +36,9 @@ jobs:
 
       - name: Run Python backend unit tests
         working-directory: backend
-        run: pytest -v
+        env:
+          PYTHONPATH: .
+        run: python -m pytest -v
 
       - name: Build frozen Python backend (PyInstaller --onedir)
         run: npm run build:backend
@@ -85,7 +87,9 @@ jobs:
 
       - name: Run Python backend unit tests
         working-directory: backend
-        run: pytest -v
+        env:
+          PYTHONPATH: .
+        run: python -m pytest -v
 
       - name: Build frozen Python backend (PyInstaller --onedir)
         run: npm run build:backend
