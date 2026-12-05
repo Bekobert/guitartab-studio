@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+backend/venv/
+backend/.venv/
+backend/**/__pycache__/
+*.pyc
+
+# Build & Packaging Outputs
+dist/
+out/
+release/
+backend/dist/
+backend/build/
+
+# Environment & OS
+.env
+.env.local
+.DS_Store
+Thumbs.db
+*.log
+
+# Others
+public/soundfont/*.sf2
+backend/*.spec
+.pytest_cache/

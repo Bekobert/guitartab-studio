@@ -1,0 +1,64 @@
+appId: com.guitartabstudio.app
+productName: GuitarTab Studio
+copyright: Copyright © 2026 GuitarTab Studio
+
+directories:
+  output: release
+
+asar: true
+
+files:
+  - out/**/*
+  - package.json
+  - "!backend/**"
+  - "!src/**"
+  - "!scripts/**"
+  - "!public/**"
+  - "!**/*.test.*"
+
+extraResources:
+  - from: backend/dist/transcribe-server
+    to: transcribe-server
+    filter:
+      - "**/*"
+  - from: public/soundfont
+    to: soundfont
+    filter:
+      - "**/*"
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+
+nsis:
+  artifactName: "${productName}-${version}-win-${arch}-setup.${ext}"
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+
+portable:
+  artifactName: "${productName}-${version}-win-${arch}-portable.${ext}"
+
+mac:
+  category: public.app-category.music
+  target:
+    - target: dmg
+      arch:
+        - arm64
+        - x64
+    - target: zip
+      arch:
+        - arm64
+        - x64
+  artifactName: "${productName}-${version}-mac-${arch}.${ext}"
+  extendInfo:
+    NSMicrophoneUsageDescription: >-
+      GuitarTab Studio requires microphone or audio interface access to record
+      guitar performances for AI audio-to-tablature transcription.
